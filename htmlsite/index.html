@@ -51,6 +51,14 @@
   }
   .hero-slideshow img.is-active{ opacity:1; transform:scale(1.09); }
 
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:16px 12px;
+  }
+  @media (max-width:420px){
+    .gallery-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
   .gallery-tile{
     width: 100%;
     aspect-ratio: 1;
@@ -65,6 +73,25 @@
   }
   .gallery-tile img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
   .gallery-tile:hover img{ transform:scale(1.08); }
+  #kwandhula{ scroll-margin-top:120px; }
+  #kwandhula .gallery-tile{ aspect-ratio:4 / 5; }
+  #kwandhula .gallery-tile img{ object-position:50% 30%; }
+
+  .book-card{
+    display:grid;
+    grid-template-columns:minmax(240px,360px) minmax(0,1fr);
+    gap:42px;
+    align-items:center;
+  }
+  .book-options{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  @media (max-width:720px){
+    .book-card{ grid-template-columns:1fr; gap:24px; padding:24px !important; }
+    .book-options{ grid-template-columns:1fr; }
+  }
 
   @keyframes gmPulse {
     0%, 100% { transform: scale(0.92); opacity: 0.55; }
@@ -181,6 +208,8 @@
 const WHATSAPP_LINK = 'https://chat.whatsapp.com/Dt5Ei031f21JzKOny93Xri?mode=gi_t';
 const CONTACT_PHONE_DISPLAY = '0762650096';
 const CONTACT_PHONE_INTL = '256762650096';const BANK_TRANSFER_NOTE = 'Housing Finance Bank • Kibirige Gideon • A/C 1150023890225';
+const BOOK_SOFT_COPY_LINK = `https://wa.me/${CONTACT_PHONE_INTL}?text=${encodeURIComponent('Hello, I would like to request the soft copy of I TRAINED MY DAUGHTER TO BE EXCELLENT.')}`;
+const BOOK_HARD_COPY_LINK = `https://wa.me/${CONTACT_PHONE_INTL}?text=${encodeURIComponent('Hello, I would like to request the hard copy of I TRAINED MY DAUGHTER TO BE EXCELLENT.')}`;
 // Mobile money merchant codes for pledges
 const MTN_MERCHANT_CODE = '61022077';
 const AIRTEL_MERCHANT_CODE = '7231540';
@@ -214,7 +243,7 @@ const TIMELINE = [
   { time: '8:00 PM', label: 'Send-Off' },
 ];
 
-/* Gallery, split into three categories. No captions are shown by default —
+/* Gallery, grouped by occasion. No captions are shown by default —
    just accessible alt text. "Road Down Memory Lane" supports captions:
    fill in MEMORY_LANE_CAPTIONS below (same order as the photos, mem01,
    mem02, ...) whenever you're ready and they'll appear under each photo
@@ -230,9 +259,52 @@ function photos(folder, count, prefix, excluded = []){
 const MEMORY_LANE_CAPTIONS = [
   'January 2020', 'Thee Date', 'The Date', 'Pre-Dating date', '', '', 'Oil & Gas Convention 2019', 'College Of Natural Sciences Dinner 2017', 'Campus Days', 'Gideons Birthday Dinner 2023',
 ];
+// The archive includes a second export of the same frame at position 31.
+const KWANDHULA_PHOTOS = photos('kwandhula', 34, 'kw', [31]);
 const GALLERY_SECTIONS = [
   { title: 'Proposal', photos: photos('proposal', 24, 'prop', [19]) },
   { title: 'The Kukyaala', photos: photos('kukyaala', 19, 'kuk', [8, 9, 11]) },
+  {
+    id: 'kwandhula',
+    title: 'The Kwandhula',
+    photos: KWANDHULA_PHOTOS,
+    thumbnails: KWANDHULA_PHOTOS.map(src => src.replace('kwandhula/', 'kwandhula/thumbs/')),
+    descriptions: [
+      'Pink and blue flowers frame a white sofa and a sunset backdrop',
+      'Margie smiles in a red gomesi with a beaded pink sash',
+      'Margie rests a hand on her shoulder beneath red flowers in her hair',
+      'Margie in profile against the pink sunset backdrop',
+      'Margie stands on the white stage in her red and pink gomesi',
+      'Margie looks back over her shoulder beside the flowers',
+      'Close-up of Margie smiling in red',
+      'A gold bracelet and ring against the beadwork of the sash',
+      'Margie poses beside a cascade of pastel flowers',
+      'Margie laughs in front of the floral arch',
+      'Six women in matching pink gomesi gather around Margie',
+      'Margie and a man in a blue jacket stand beside a green sofa',
+      'White blossoms hang above the tables and stage',
+      'Gideon and a guest in blue raise their glasses together',
+      'Gideon smiles as he embraces Margie on stage',
+      'Margie hugs Gideon as the women in purple look on',
+      'Gideon and Margie stand side by side in navy and lilac',
+      'Gideon stands behind Margie with a hand on her shoulder',
+      'Gideon and Margie turn to smile at each other',
+      'Margie leans into Gideon as they laugh together',
+      'The couple pose beneath a chandelier between banks of flowers',
+      'Gideon steps forward in a blue jacket and white kanzu',
+      'Margie laughs in front of the women dressed in pink',
+      'Gideon holds a microphone as guests laugh behind him',
+      'Margie holds a bouquet of red roses beside Gideon',
+      'Margie looks back at Gideon as he lifts a hand to his glasses',
+      'Black-and-white portrait of Margie walking between the sofas',
+      'The couple stand behind colorful suitcases, Margie in black and silver',
+      'Gideon and a man in a green jacket hold a chicken above a woven basket',
+      'A woman balances a wrapped gift on her head as she approaches the stage',
+      'Margie laughs as Gideon kneels beside her with a microphone',
+      'Gideon places a ring on Margie’s finger',
+      'Margie shows her ring to the camera beside Gideon',
+    ],
+  },
   { title: 'Road Down Memory Lane', photos: photos('memorylane', 10, 'mem'), captions: MEMORY_LANE_CAPTIONS },
 ];
 const HERO_SLIDES = [
@@ -245,8 +317,11 @@ const HERO_SLIDES = [
   'assets/proposal/prop20.jpeg', 'assets/proposal/prop21.jpeg', 'assets/proposal/prop22.jpeg',
   'assets/proposal/prop23.jpeg', 'assets/proposal/prop24.jpeg',
 ];
-const ALL_PHOTOS = GALLERY_SECTIONS.flatMap(s => s.photos);
-const ALL_CAPTIONS = GALLERY_SECTIONS.flatMap(s => s.photos.map((_, i) => (s.captions && s.captions[i]) || ''));
+const ALL_PHOTOS = GALLERY_SECTIONS.flatMap(section => section.photos.map((src, i) => ({
+  src,
+  caption: section.captions?.[i],
+  alt: section.descriptions?.[i] || section.captions?.[i] || section.title + ' photo ' + (i + 1),
+})));
 
 const c = { ivory:'#FBF9F4', ivoryDeep:'#EAF1F5', primary:'#5D87A3', primaryDeep:'#304C63', accent:'#A9C9DE', accentLight:'#D9EAF3', secondary:'#46677F', charcoal:'#29323A', muted:'#697781' };
 
@@ -291,28 +366,29 @@ function sectionHeadingHTML(eyebrow, title, sub){
 }
 
 /* ================================================================== */
-/*  Gallery (three categories, shared lightbox, no captions)           */
+/*  Gallery and shared lightbox                                        */
 /* ================================================================== */
 function gallerySectionHTML(section, offset){
   const tiles = section.photos.map((src, i) => {
-    const caption = section.captions && section.captions[i];
+    const { caption, alt } = ALL_PHOTOS[offset + i];
+    const thumbnail = section.thumbnails?.[i] || src;
     return `
     <div>
-      <button class="gallery-tile" data-gallery-index="${offset + i}" aria-label="Open photo ${i + 1} from ${escapeAttr(section.title)}">
+      <button class="gallery-tile" data-gallery-index="${offset + i}" aria-label="Open photo ${i + 1} from ${escapeAttr(section.title)}${section.descriptions ? ': ' + escapeAttr(alt) : ''}">
         <div class="gallery-photo-shell">
           <div class="gm-loader" aria-hidden="true">
             <div class="gm-loader-mark"><span>G&nbsp;&amp;&nbsp;M</span></div>
           </div>
-          <img src="${src}" alt="${escapeAttr(caption || section.title + ' photo ' + (i + 1))}" loading="lazy">
+          <img src="${thumbnail}" alt="${escapeAttr(alt)}" loading="lazy">
         </div>
       </button>
       ${caption ? `<div style="font-family:var(--script);font-style:italic;font-size:14px;color:${c.muted};text-align:center;margin-top:6px;">${caption}</div>` : ''}
     </div>`;
   }).join('');
   return `
-    <div style="margin-bottom:56px;">
+    <div ${section.id ? `id="${section.id}"` : ''} style="margin-bottom:56px;">
       <h3 style="font-family:var(--display);font-weight:400;font-size:24px;color:${c.primary};text-align:center;margin:0 0 22px;">${section.title}</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px 12px;">${tiles}</div>
+      <div class="gallery-grid">${tiles}</div>
     </div>`;
 }
 function galleryHTML(){
@@ -335,15 +411,14 @@ function stepLightbox(delta){
 function renderLightbox(){
   const el = document.getElementById('lightbox');
   if (state.galleryIndex === null) { el.innerHTML = ''; return; }
-  const src = ALL_PHOTOS[state.galleryIndex];
-  const caption = ALL_CAPTIONS[state.galleryIndex];
+  const { src, caption, alt } = ALL_PHOTOS[state.galleryIndex];
   el.innerHTML = `
     <div id="lightboxOverlay" role="dialog" aria-modal="true" style="position:fixed;inset:0;background:rgba(48,76,99,0.94);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;">
       <button id="lbClose" aria-label="Close" style="position:absolute;top:20px;right:24px;background:none;border:none;color:${c.ivory};font-size:28px;line-height:1;">&times;</button>
       <button id="lbPrev" aria-label="Previous photo" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:${c.ivory};font-size:32px;padding:12px;">&#8249;</button>
       <button id="lbNext" aria-label="Next photo" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:${c.ivory};font-size:32px;padding:12px;">&#8250;</button>
       <div id="lbInner" style="max-width:90vw;max-height:90vh;text-align:center;">
-        <img src="${src}" alt="" style="max-width:100%;max-height:85vh;border-radius:10px;display:block;margin:0 auto;">
+        <img src="${src}" alt="${escapeAttr(alt)}" style="max-width:100%;max-height:85vh;border-radius:10px;display:block;margin:0 auto;">
         ${caption ? `<div style="font-family:var(--script);font-style:italic;font-size:20px;color:${c.accentLight};margin-top:16px;">${caption}</div>` : ''}
       </div>
     </div>`;
@@ -597,6 +672,7 @@ function render(){
     { href:'#venue', label:'Venue' },
     { href:'#timeline', label:'Timeline' },
     { href:'#gallery', label:'Gallery' },
+    { href:'#book', label:'The Book' },
     { href:'#pledge', label:'Pledge' },
     { href:'#rsvp', label:'RSVP' },
   ];
@@ -687,6 +763,37 @@ function render(){
       <div style="max-width:1100px;margin:0 auto;">
         ${sectionHeadingHTML('A few frames', 'Gallery', 'Moments along the way to forever')}
         ${galleryHTML()}
+      </div>
+    </section>
+
+    ${vineDividerHTML()}
+
+    <section id="book" style="padding:30px 24px 80px;background:${c.ivory};">
+      <div style="max-width:920px;margin:0 auto;">
+        ${sectionHeadingHTML('From the bride&apos;s father', 'A Father&apos;s Blueprint', 'A book for raising a daughter of faith, resilience, and integrity')}
+        <div class="book-card" style="background:#fff;border:1px solid ${c.accent}33;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(48,76,99,0.08);">
+          <div style="background:${c.ivoryDeep};border-radius:16px;padding:18px;">
+            <img src="assets/books/trained-my-daughter-to-be-excellent.png" alt="I Trained My Daughter to Be Excellent by Balaba David" style="width:100%;max-height:520px;object-fit:contain;border-radius:8px;">
+          </div>
+          <div>
+            <div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${c.accent};font-weight:600;margin-bottom:10px;">Available now</div>
+            <h3 style="font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,46px);line-height:1.12;color:${c.primary};margin:0 0 12px;">I Trained My Daughter to Be Excellent</h3>
+            <p style="font-family:var(--script);font-style:italic;font-size:21px;color:${c.secondary};margin:0 0 18px;">By Balaba David</p>
+            <p style="font-size:15px;line-height:1.8;color:${c.muted};margin:0 0 26px;">A Father&apos;s Blueprint for Raising a Daughter of Faith, Resilience, and Integrity. Choose the format that works for you:</p>
+            <div class="book-options">
+              <a href="${BOOK_SOFT_COPY_LINK}" target="_blank" rel="noopener noreferrer" aria-label="Request the soft copy of I Trained My Daughter to Be Excellent"
+                style="display:block;background:${c.primary};color:${c.ivory};border-radius:12px;padding:18px;text-align:center;">
+                <span style="display:block;font-family:var(--display);font-size:21px;margin-bottom:4px;">Soft Copy</span>
+                <span style="font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.82;">Request digital edition</span>
+              </a>
+              <a href="${BOOK_HARD_COPY_LINK}" target="_blank" rel="noopener noreferrer" aria-label="Request the hard copy of I Trained My Daughter to Be Excellent"
+                style="display:block;border:1.5px solid ${c.primary};color:${c.primary};border-radius:12px;padding:18px;text-align:center;">
+                <span style="display:block;font-family:var(--display);font-size:21px;margin-bottom:4px;">Hard Copy</span>
+                <span style="font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.82;">Request physical edition</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
