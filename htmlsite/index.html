@@ -208,8 +208,9 @@
 const WHATSAPP_LINK = 'https://chat.whatsapp.com/Dt5Ei031f21JzKOny93Xri?mode=gi_t';
 const CONTACT_PHONE_DISPLAY = '0762650096';
 const CONTACT_PHONE_INTL = '256762650096';const BANK_TRANSFER_NOTE = 'Housing Finance Bank • Kibirige Gideon • A/C 1150023890225';
-const BOOK_SOFT_COPY_LINK = `https://wa.me/${CONTACT_PHONE_INTL}?text=${encodeURIComponent('Hello, I would like to request the soft copy of I TRAINED MY DAUGHTER TO BE EXCELLENT.')}`;
-const BOOK_HARD_COPY_LINK = `https://wa.me/${CONTACT_PHONE_INTL}?text=${encodeURIComponent('Hello, I would like to request the hard copy of I TRAINED MY DAUGHTER TO BE EXCELLENT.')}`;
+const BOOK_PHONE_INTL = '256749721865';
+const BOOK_SOFT_COPY_LINK = `https://wa.me/${BOOK_PHONE_INTL}?text=${encodeURIComponent('Hello, I would like to request the soft copy of I TRAINED MY DAUGHTER TO BE EXCELLENT.')}`;
+const BOOK_HARD_COPY_LINK = `https://wa.me/${BOOK_PHONE_INTL}?text=${encodeURIComponent('Hello, I would like to request the hard copy of I TRAINED MY DAUGHTER TO BE EXCELLENT.')}`;
 // Mobile money merchant codes for pledges
 const MTN_MERCHANT_CODE = '61022077';
 const AIRTEL_MERCHANT_CODE = '7231540';
@@ -262,8 +263,6 @@ const MEMORY_LANE_CAPTIONS = [
 // The archive includes a second export of the same frame at position 31.
 const KWANDHULA_PHOTOS = photos('kwandhula', 34, 'kw', [31]);
 const GALLERY_SECTIONS = [
-  { title: 'Proposal', photos: photos('proposal', 24, 'prop', [19]) },
-  { title: 'The Kukyaala', photos: photos('kukyaala', 19, 'kuk', [8, 9, 11]) },
   {
     id: 'kwandhula',
     title: 'The Kwandhula',
@@ -305,6 +304,8 @@ const GALLERY_SECTIONS = [
       'Margie shows her ring to the camera beside Gideon',
     ],
   },
+  { title: 'Proposal', photos: photos('proposal', 24, 'prop', [19]) },
+  { title: 'The Kukyaala', photos: photos('kukyaala', 19, 'kuk', [8, 9, 11]) },
   { title: 'Road Down Memory Lane', photos: photos('memorylane', 10, 'mem'), captions: MEMORY_LANE_CAPTIONS },
 ];
 const HERO_SLIDES = [
@@ -534,7 +535,7 @@ function pledgeFormHTML(){
       <textarea name="message" style="${inputStyle()};min-height:70px;resize:vertical;" placeholder="A word of blessing for the couple">${p.message}</textarea></div>
     ${p.status === 'error' ? `<div style="color:${c.secondary};font-size:13px;">Something went wrong &mdash; please try again.</div>` : ''}
     <button type="submit" ${!isSupabaseConfigured ? 'disabled' : ''} style="background:${c.secondary};color:${c.ivory};border:none;border-radius:999px;padding:13px;font-size:14px;letter-spacing:1px;font-weight:600;text-transform:uppercase;opacity:${p.status==='submitting'?0.7:1};">
-      ${p.status === 'submitting' ? 'Sending\u2026' : 'Submit Pledge'}
+      ${p.status === 'submitting' ? 'Sending\u2026' : 'Submit Gift Pledge'}
     </button>
   </form>`;
 }
@@ -673,7 +674,7 @@ function render(){
     { href:'#timeline', label:'Timeline' },
     { href:'#gallery', label:'Gallery' },
     { href:'#book', label:'The Book' },
-    { href:'#pledge', label:'Pledge' },
+    { href:'#gift-registry', label:'Gift Registry' },
     { href:'#rsvp', label:'RSVP' },
   ];
 
@@ -799,9 +800,9 @@ function render(){
 
     ${vineDividerHTML()}
 
-    <section id="pledge" style="padding:30px 24px 80px;background:${c.ivory};">
+    <section id="gift-registry" style="padding:30px 24px 80px;background:${c.ivory};">
       <div style="max-width:560px;margin:0 auto;">
-        ${sectionHeadingHTML('With love', 'Make a Pledge', 'Every contribution helps us start our new life together')}
+        ${sectionHeadingHTML('With love', 'Gift Registry', 'Choose a way to bless Gideon and Margie as they begin their new life together')}
         <div id="pledgeFormWrap">${pledgeFormHTML()}</div>
       </div>
     </section>
